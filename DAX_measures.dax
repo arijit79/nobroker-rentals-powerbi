@@ -1,0 +1,16 @@
+// NoBroker Rental Demand and Price Analysis
+// Font used on dashboard preview: Palatino style book serif
+// Honest note: no .pbix file is included. Recreate in Power BI Desktop from the cleaned CSV using these measures.
+Total Value = SUM ( Data[monthly_rent_inr] )
+Average Value = AVERAGE ( Data[monthly_rent_inr] )
+Median Value = MEDIAN ( Data[monthly_rent_inr] )
+Record Count = COUNTROWS ( Data )
+Flag Rate % = DIVIDE ( SUM ( Data[enquiry_converted] ), COUNTROWS ( Data ) ) * 100
+Average Secondary = AVERAGE ( Data[days_listed] )
+Top Category Share % =
+VAR TopTotal = MAXX ( VALUES ( Data[bhk_type] ), CALCULATE ( SUM ( Data[monthly_rent_inr] ) ) )
+RETURN DIVIDE ( TopTotal, CALCULATE ( SUM ( Data[monthly_rent_inr] ), ALL ( Data ) ) ) * 100
+Monthly Growth % =
+VAR CurrentMonth = [Total Value]
+VAR PreviousMonth = CALCULATE ( [Total Value], DATEADD ( Data[date], -1, MONTH ) )
+RETURN DIVIDE ( CurrentMonth - PreviousMonth, PreviousMonth ) * 100
